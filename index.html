@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <div class="theme-toggle">
+                <h1>Quem está assistindo?</h1>
+                <button id="themeButton" aria-label="Alternar modo claro e escuro" aria-pressed="false"></button>
+            </div>
+        </header>
+        <ul class="profiles">
+            <li>
+                <ul>
+                    <li class="profile">
+                        <figure>
+                            <img src="/assets/Perfil-1.jpg" alt="Perfil 1">
+                            <figcaption>Duarte</figcaption>
+                        </figure>
+                    </li>
+                    <li class="profile">
+                        <figure>
+                            <img src="/assets/Perfil-2.jpg" alt="Perfil 2">
+                            <figcaption>Priscila</figcaption>
+                        </figure>
+                    </li>
+                    <li class="profile">
+                        <figure>
+                            <img src="/assets/Perfil-3.jpg" alt="Perfil 3">
+                            <figcaption>Larissa</figcaption>
+                        </figure>
+                    </li>
+                    <li class="profile">
+                        <figure>
+                            <img src="/assets/Perfil-4.jpg" alt="Perfil 4">
+                            <figcaption>Sophia</figcaption>
+                        </figure>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </main>
+    <script>
+        const body = document.body;
+        const themeButton = document.getElementById('themeButton');
+
+        const themes = {
+            dark: 'dark',
+            light: 'light'
+        };
+
+        function setTheme(theme) {
+            const isLight = theme === themes.light;
+            body.classList.toggle('light-theme', isLight);
+            body.classList.toggle('dark-theme', !isLight);
+            themeButton.classList.toggle('active', isLight);
+            themeButton.setAttribute('aria-pressed', String(isLight));
+            themeButton.textContent = isLight ? '☀️' : '🌙';
+            localStorage.setItem('netflixTheme', theme);
+        }
+
+        themeButton.addEventListener('click', () => {
+            const isDark = body.classList.contains('dark-theme');
+            setTheme(isDark ? themes.light : themes.dark);
+        });
+
+        const savedTheme = localStorage.getItem('netflixTheme');
+        if (savedTheme === themes.light || savedTheme === themes.dark) {
+            setTheme(savedTheme);
+        } else {
+            setTheme(themes.dark);
+        }
+
+        // Profile selection
+        const profiles = document.querySelectorAll('.profile');
+        profiles.forEach(profile => {
+            profile.addEventListener('click', () => {
+                const img = profile.querySelector('img');
+                const name = profile.querySelector('figcaption').textContent;
+                localStorage.setItem('perfilAtivoNome', name);
+                localStorage.setItem('perfilAtivoImagem', img.src);
+                window.location.href = 'catalogo/catalogo.html';
+            });
+        });
+    </script>
+</body>
+</html>
